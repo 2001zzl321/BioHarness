@@ -1,0 +1,7 @@
+-r requirements.txt
+setuptools==80.9.0
+attrs==25.4.0
+arboreto==0.1.6
+ctxcore==0.2.0
+pyarrow==26.0.1
+pyscenic @ https://codeload.github.com/aertslab/pySCENIC/zip/06bafba412792f6efa5a552a23bb221cc3bdea1b

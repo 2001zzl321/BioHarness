@@ -1,0 +1,24 @@
+{
+  "min_genes": 200,
+  "max_genes": 2500,
+  "min_cells_per_gene": 3,
+  "max_mt_pct": 5.0,
+  "n_hvg": 1800,
+  "n_pcs": 30,
+  "n_neighbors": 15,
+  "resolution": 0.55,
+  "seed": 17,
+  "min_cluster_cells": 10,
+  "min_marker_hits": 2,
+  "min_marker_pct": 0.18,
+  "min_marker_delta": 0.10,
+  "min_score_margin": 0.04,
+  "markers": {
+    "T cells": ["CD3D", "CD3E", "TRAC", "CD2"],
+    "B cells": ["MS4A1", "CD79A", "CD79B", "CD22"],
+    "NK cells": ["GNLY", "KLRD1", "NKG7", "PRF1"],
+    "Monocytes": ["LST1", "LYZ", "CTSS", "LILRB1", "FCN1"],
+    "Dendritic cells": ["FCER1A", "CD1C", "CLEC10A", "CD1E"],
+    "Platelets": ["PPBP", "PF4", "ITGA2B"]
+  }
+}

@@ -1,0 +1,2 @@
+sample_id,counts_path,reference,source
+PBMC3k,../../examples/pbmc3k_mex/matrix.mtx.gz,GRCh38,https://zenodo.org/records/14884845
