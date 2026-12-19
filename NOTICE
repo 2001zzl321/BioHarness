@@ -1,0 +1,25 @@
+BioHarness
+
+Licensed under the Apache License, Version 2.0.
+
+Architecture reference: WZ2819365003/presales-harness, Apache License 2.0.
+Repository: https://github.com/WZ2819365003/presales-harness
+Reviewed commit: ac94134163fafa698ca35c9eab72b05556ff0070 (project branch).
+BioHarness applies independently implemented execution, input, and review logic
+for single-cell analysis. See docs/architecture.md for the architectural mapping.
+
+Example dataset: PBMC3k human GRCh38 data, Songqi Duan, Zenodo 14884845,
+licensed under CC BY 4.0. This package includes its gzip-compressed 10x MEX conversion.
+https://zenodo.org/records/14884845
+https://creativecommons.org/licenses/by/4.0/
+
+Reactome pathways (release 98, CC0) and NATMI / connectomeDB2020 (MIT).
+Sources, modifications and credits: config/cell_tools/provenance.json
+NATMI license: config/cell_tools/LICENSE-NATMI.txt
+
+The Windows distribution includes an index of CellMarker 3.0 Human,
+Congxue Hu et al., Harbin Medical University, static v1.0.0, record v2.
+The Human TSV was converted into a local SQLite index. CC BY 4.0.
+https://zenodo.org/records/22808257
+https://creativecommons.org/licenses/by/4.0/
+For prebuilt web dependencies see THIRD_PARTY_NOTICES.txt.
