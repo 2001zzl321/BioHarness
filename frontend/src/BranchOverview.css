@@ -1,0 +1,16 @@
+.branch-card{background:#fff;border:1px solid #c9e1e5;border-radius:13px;margin:12px 0;padding:14px 16px;color:#193e53;box-shadow:0 3px 12px #12354405;font-size:13px;container-type:inline-size}
+.branch-card header,.branch-card footer,.branch-card header span,.branch-tags,.branch-identity,.branch-tags button{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.branch-card header,.branch-card footer{justify-content:space-between}
+.branch-card header span{font-weight:650;color:#09675e}
+.branch-card small,.branch-identity span{font-size:12px;color:#546f84;font-variant-numeric:tabular-nums}
+.branch-card header select{font:inherit;color:#1c425d;border:1px solid #d3e1e8;background:white;max-width:65%;padding:4px 8px;border-radius:6px;min-height:28px}
+.branch-identity{margin:10px 0 9px;overflow-wrap:anywhere}
+.branch-identity b{font-size:16px}
+.branch-tags{gap:6px;margin:6px 0 14px}
+.branch-tags button{background:#f1f7fa;color:#153f58;border:1px solid #e1edf3;border-radius:7px;padding:4px 9px;font-weight:600;font-size:12px;gap:7px}
+.branch-tags small{font-weight:400;font-size:11px}
+.branch-tags button:hover,.branch-tags button:focus-visible{background:#e4f8f2;border-color:#6bcfbe;color:#005648}
+.branch-card footer{border-top:1px solid #e1ebf1;padding-top:10px}
+.branch-missing{display:block;color:#985321;margin-top:6px;font-size:12px}
+@container(max-width:410px){.branch-card header select{max-width:100%;width:100%}.branch-card footer{gap:10px}.branch-tags button{padding:5px 7px}}
+

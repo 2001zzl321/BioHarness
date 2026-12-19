@@ -1,0 +1,11 @@
+.ct-mode {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ct-mode .ct-switch {flex-shrink:0}
+.ct-mode small {color:#567283;line-height:1.5}
+.celltools .ct-pair.ct-single {grid-template-columns:minmax(0,1fr)}
+.ct-fields select {height:35px;margin-top:6px}
+.ct-trace {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #d3e4e6;gap:12px;background:#f5fafb;border-radius:10px;padding:14px 16px;margin:12px 0}
+.ct-trace small {color:#476773}
+.ct-trace b {display:block;color:#104653;margin-top:5px;font-variant-numeric:tabular-nums;font-size:16px}
+.ct-trace p {grid-column:1/-1;font-size:12px;line-height:1.65;color:#446172;margin:0}
+.ct-trace strong {color:#92551d}
+@media(max-width:640px){.ct-trace{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-mode{gap:6px}}

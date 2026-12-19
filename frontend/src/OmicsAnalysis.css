@@ -1,0 +1,17 @@
+.oa {margin:14px 0;padding:15px;border:1px solid #bededb;background:linear-gradient(135deg,#eefaf7,#fff 64%);border-radius:12px;color:#103d52}
+.oa .ct-title {margin:0 0 8px}
+.oa fieldset {margin:0;border:none;padding:0;min-width:0}
+.oa label {min-width:0;display:grid;gap:3px;font-size:12px;font-weight:600;margin:6px 0}
+.oa label.oa-check {display:flex;align-items:center;gap:7px;font-weight:500;margin-top:12px}
+.oa .button.primary {margin-top:5px}
+.oa label :is(select,input:not([type=checkbox])) {box-sizing:border-box;width:100%;min-width:0;border:1px solid #bad6da;background:#fff;border-radius:6px;padding:7px;font-size:13px;color:#123245}
+.oa-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:10px}
+.oa p,.oa small {font-size:12px;line-height:1.65}
+.oa small {font-weight:400;display:block;color:#476677}
+.oa-table {overflow:auto;margin:10px 0;max-height:170px;scrollbar-width:thin}
+.oa-table table {width:100%;white-space:nowrap;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.oa-table th {position:sticky;top:0;background:#e4f2f5}
+.oa-table :is(th,td){padding:5px 7px;text-align:left;border-bottom:1px solid #dbe9e9}
+.oa-output .oa-pair {margin-top:9px}
+.oa-plot {width:100%;margin:5px 0;border-radius:6px;border:1px solid #dfebee;background:radial-gradient(#d5e0ec .7px,transparent .8px) 0 0 / 12px 12px}
+.oa-plot circle:hover {fill:#dd621f;opacity:1;stroke:#104158}

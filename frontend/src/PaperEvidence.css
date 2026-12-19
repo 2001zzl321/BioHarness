@@ -1,0 +1,7 @@
+.paper-evidence {margin:14px 0;padding:13px 15px;background:#f3f7fc;border:1px solid #dce8f5;border-radius:12px;color:#385574;overflow-wrap:anywhere}
+.paper-evidence strong,.paper-evidence a,.paper-evidence div{display:flex;align-items:center;gap:6px}
+.paper-evidence strong{color:#174f72;font-size:13px}
+.paper-evidence div{flex-wrap:wrap;gap:6px 16px}
+.paper-evidence small,.paper-evidence b{display:block;margin:6px 0}
+.paper-evidence a{font-size:12px;color:#076e81}
+.lib-reader .paper-evidence p{font-size:12px;line-height:1.65;margin:6px 0}

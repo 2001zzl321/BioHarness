@@ -1,0 +1,97 @@
+/* The same subcluster list is shared by the parent preview, picker and result. */
+.celltools .ct-pair>.ct-group,.celltools .ct-footer small{min-width:0;overflow-wrap:anywhere}
+.celltools .ct-footer>.button{flex-shrink:0}
+.celltools .ct-footer strong{color:#135451;display:inline-block}
+.celltools .ct-core:has(.sub-toolbar){container-type:inline-size}
+.sub-toolbar,.sub-level,.sub-cap,.sub-cap strong,.sub-buttons,.sub-overview,.sub-shortcuts,.sub-search,.sub-result-heading{display:flex;align-items:center;gap:8px}
+.sub-toolbar,.sub-overview,.sub-cap,.sub-shortcuts,.sub-result-heading{flex-wrap:wrap}
+.sub-toolbar{margin-bottom:10px;justify-content:space-between;gap:6px}
+.sub-level{gap:6px}
+.sub-level button,.sub-buttons button{font:inherit;font-size:12px;font-weight:600;border:1px solid #d4e2e6;border-radius:7px;background:#fff;color:#36566b;padding:6px 9px;cursor:pointer}
+.sub-level button[aria-pressed=true]{background:#133c51;color:#fff;border-color:#133c51}
+.sub-level button span{display:inline-block;line-height:17px;padding:0 6px;border-radius:5px;margin-left:4px;color:#007065;background:#e4f5f2;font-size:11px}
+.sub-level button:hover,.sub-buttons button:not(:disabled):hover{border-color:#159989;color:#036e63;background:#eaf9f5}
+.sub-empty,.sub-active,.sub-list,.sub-related,.sub-source,.sub-result{min-width:0}
+.sub-source,.sub-related,.sub-active,.sub-empty,.sub-result{margin:9px 0 12px;background:#fff;border:1px solid #d6e4e9;border-radius:10px;overflow:hidden}
+.sub-source{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;align-items:end;padding:9px 12px;background:#f6fafc;gap:9px}
+.sub-source label{font-size:12px;min-width:0;color:#28485a;font-weight:600}
+.sub-source small{grid-column:1/-1}
+.sub-source select,.sub-cap select{font-size:12px;margin:4px 0 0;padding:6px}
+.sub-source button{align-self:end;margin-bottom:6px}
+.sub-empty{padding:12px;font-size:12px;line-height:1.6}
+.sub-empty p{margin:0 0 8px}
+.sub-cap,.sub-result-heading{font-size:12px;border-bottom:1px solid #dfe9ed;padding:9px 11px;background:#f2f8fb;color:#1d435c}
+.sub-cap strong{flex-shrink:0}
+.sub-cap svg,.sub-result-heading svg{color:#157668}
+.sub-cap select{flex:1;min-width:225px;margin:0}
+.sub-result-heading{font-weight:700;overflow-wrap:anywhere}
+.sub-result-heading small{margin-left:auto}
+.sub-overview{font-size:12px;color:#15594f;padding:9px 11px;background:#f1faf7}
+.sub-overview .text-button,.sub-overview .button{margin-left:auto}
+.sub-overview .button{font-size:12px;min-height:26px;padding:4px 8px}
+.sub-search{max-width:168px;padding:4px 8px;border-radius:6px;border:1px solid #d2e6e2;background:#fff;-webkit-appearance:none}
+.sub-search input{background:none;border:none;padding:0;width:100%;min-width:0;color:#163848;font-size:12px}
+.sub-search:focus-within{outline:2px solid #3caa9d;outline-offset:1px}
+.sub-search input:focus{outline:none}
+.sub-rows{max-height:218px;overflow:auto;overscroll-behavior:contain;font-variant-numeric:tabular-nums}
+.sub-rows>small{padding:10px 12px}
+.sub-row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:9px;border-top:1px solid #e5edf1;padding:7px 11px;font-size:12px;background:#fff}
+.sub-row[data-side="0"]{background:#f1faf7;box-shadow:inset 3px 0 #118c7e}
+.sub-row[data-side="1"]{background:#f9f6ff;box-shadow:inset 3px 0 #7d64af}
+.sub-row:hover{background:#f5fafc}
+.sub-index b{color:#1b425e;font-size:12px;overflow-wrap:anywhere}
+.sub-gene{color:#395568;line-height:1.5;overflow-wrap:anywhere}
+.sub-buttons{gap:5px;flex-wrap:wrap}
+.sub-buttons button{font-weight:500;padding:4px 7px;min-height:26px;line-height:1.35;display:inline-flex;align-items:center;gap:4px}
+.sub-buttons .sub-side{font-weight:700;min-width:29px;justify-content:center}
+.sub-buttons .side-A{color:#057a67}
+.sub-buttons .side-B{color:#6643a3}
+.sub-buttons .side-A[aria-pressed=true]{background:#0d8071;color:#fff;border-color:#0d8071}
+.sub-buttons .side-B[aria-pressed=true]{background:#7050a5;color:#fff;border-color:#7050a5}
+.sub-buttons button:disabled{cursor:not-allowed;opacity:.4}
+.celltools small.sub-note{border-top:1px solid #e5edf1;padding:7px 11px;color:#577180;background:#f9fbfc}
+.sub-shortcuts{padding:9px 11px;background:#fff;border-bottom:1px solid #e5edf1}
+.sub-shortcuts small{margin-left:auto}
+.sub-shortcuts .button{font-size:12px;min-height:30px;padding:5px 9px}
+.celltools small.sub-range{margin-top:5px}
+.sub-result{margin:0;container-type:inline-size}
+.sub-result .sub-rows{max-height:297px}
+.ct-report .sub-result button{cursor:pointer;width:auto;border-radius:6px;padding:4px 7px}
+@container (max-width:570px){
+  .sub-toolbar{align-items:stretch}
+  .sub-row{grid-template-columns:55px minmax(0,1fr);gap:3px 8px}
+  .sub-buttons{grid-column:1/-1;margin-top:3px}
+  .sub-source{grid-template-columns:minmax(0,1fr)}
+  .sub-source button{justify-self:end;margin:0}
+  .sub-shortcuts small,.sub-result-heading small{margin-left:0}
+  .sub-cap select{flex:1 1 100%;order:3;min-width:0;max-width:100%}
+  .sub-cap button,.sub-search{margin-left:auto}
+  .sub-level button,.sub-buttons button{padding-left:6px;padding-right:6px}
+}
+@media(max-width:600px){
+  .modal.celltools .ct-bar,.modal.celltools .ct-footer{flex-wrap:wrap}
+  .modal.celltools .ct-footer small{max-width:100%}
+  .modal.celltools .ct-footer .button{margin-left:auto}
+  .modal.celltools .ct-history{flex-wrap:wrap}
+  .modal.celltools .ct-history select{flex-basis:100%}
+  .modal.celltools .ct-report,.modal.celltools .ct-plan{grid-template-columns:minmax(0,1fr)}
+  .modal.celltools .ct-param-line b{overflow-wrap:anywhere}
+  .sub-buttons{gap:4px}
+  .sub-level button{font-size:11.5px}
+  .sub-search{margin:0}
+}
+
+
+.sub-origin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.sub-origin .text-button,.ct-footer .sub-jump{font-size:12px;white-space:nowrap}
+.ct-footer .sub-jump{margin-left:auto}
+.sub-anchor{scroll-margin-top:12px}
+@media(max-width:900px){.sub-anchor{scroll-margin-top:75px}}
+@media(max-width:600px){.ct-footer.sub-footer>small{width:100%}.ct-footer .sub-jump{margin-left:0}.sub-row{scroll-margin-block:40px 95px}}
+
+.sub-gene details{font-size:11.5px;color:#577180}
+.sub-gene summary{cursor:pointer;max-width:max-content}
+.sub-gene summary:hover,.sub-gene details[open] summary{color:#057567}
+.sub-gene details span{margin:3px 4px 0 0;display:inline-block;padding:2px 5px;background:#e7f0f4;border-radius:4px}
+.sub-shortcuts .sub-compose{color:#075e55;background:#effbf8;border-color:#b1dcd3}
+.sub-shortcuts .sub-compose:hover{background:#d5f3ed}

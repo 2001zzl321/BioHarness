@@ -1,0 +1,71 @@
+.modal.celltools {width:min(1110px,calc(100vw - 32px));color:#162e3d;font-size:13px;border:0;box-shadow:0 25px 95px #001b2f4a}
+.celltools .modal-heading {padding:14px 22px;background:#112c38;color:#f5ffff;border:0}
+.celltools .modal-heading :is(h2,button){color:inherit}
+.celltools .modal-heading button:hover {background:#ffffff21}
+.ct-bar,.ct-footer,.ct-history,.ct-title,.ct-param-line,.ct-exports,.ct-search,.ct-notes {display:flex;align-items:center;gap:10px}
+.ct-bar,.ct-footer {padding:10px 22px;background:#f4f8f9;justify-content:space-between;border-bottom:1px solid #dfe9ec}
+.ct-footer {border-top:1px solid #dfe9ec;border-bottom:0;position:sticky;bottom:0;z-index:2}
+.ct-bar>span {color:#5e7483;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.ct-switch {display:inline-flex;background:#e6eef0;border-radius:8px;padding:3px;gap:4px;flex-wrap:wrap}
+.ct-switch button {display:flex;align-items:center;gap:6px;padding:7px 12px;color:#5b6c78;font-size:12px;font-weight:600;background:none;border:none;border-radius:6px;cursor:pointer}
+.ct-switch button.active {color:#08695d;background:#fff;box-shadow:0 1px 4px #11394822}
+.ct-plan {display:grid;grid-template-columns:minmax(0,1fr) 310px}
+.ct-core,.ct-methods,.ct-results {padding:18px 22px;min-width:0;max-height:calc(100dvh - 224px);overflow:auto;scrollbar-width:thin;scrollbar-color:#bbcbd2 transparent}
+.ct-results {max-height:calc(100dvh - 151px)}
+.ct-title {font-size:14px;line-height:1.55;font-weight:700;margin:18px 0 10px;flex-wrap:wrap}
+.ct-title:first-child {margin-top:0}
+.ct-title>span {font-size:11px;color:#007668;background:#e0f4ee;padding:2px 6px;border-radius:5px;font-variant-numeric:tabular-nums}
+.celltools small {color:#607783;font-size:11.5px;font-weight:400;line-height:1.55;display:block}
+.ct-title small,.ct-title button:first-of-type {margin-left:auto}
+.ct-pair {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.ct-group {padding:11px 13px;border:1px solid #cce6e2;border-radius:10px;background:#f0faf7;color:#047766}
+.ct-group.g1 {color:#63479a;border-color:#e3daf7;background:#f7f5fd}
+.ct-group label,.ct-fields label {display:block;font-weight:600;font-size:12px}
+.celltools select,.ct-fields input,.ct-search input {width:100%;min-width:0;color:#163848;background:white;font-size:13px;line-height:19px;margin:6px 0 4px;padding:7px 9px;border:1px solid #ccdce1;border-radius:6px;font-weight:400}
+.ct-grid,.ct-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ct-grid button {display:flex;text-align:left;align-items:flex-start;gap:8px;width:100%;color:#254656;font-size:13px;font-weight:600;padding:12px 10px;background:#fff;border:1px solid #d9e4e9;border-radius:9px;cursor:pointer}
+.ct-grid button svg {flex-shrink:0;color:#577485}
+.ct-grid button[aria-pressed=true],.ct-grid button:hover {color:#00685a;background:#f2fbf8;border-color:#4eab9e}
+.ct-grid button[aria-pressed=true] svg {color:#078576}
+.ct-grid button span {flex:1}
+.ct-grid small {margin-top:5px}
+.ct-fields input {font-variant-numeric:tabular-nums}
+.ct-info,.ct-warn {padding:10px 12px;font-size:12px;line-height:1.65;background:#f1f6f9;color:#496372;border-radius:8px;overflow-wrap:anywhere;margin:12px 0 0}
+.ct-warn {color:#865021;background:#fff6e5}
+.ct-warn p {margin:3px 0}
+.ct-warn summary {cursor:pointer}
+.ct-review {margin-top:10px;padding:10px 12px;color:#12594e;background:#edf8f5;border-radius:8px;font-size:12px;line-height:1.7}
+.ct-review summary {cursor:pointer}
+.ct-review>summary {display:flex;gap:7px;align-items:center;font-weight:600;flex-wrap:wrap}
+.ct-review>summary small {margin-left:auto}
+.ct-review details,.ct-review p,.ct-review button {margin:8px 0}
+.ct-review details {background:white;padding:10px;border-radius:6px}
+.ct-methods {background:#fbfcfd;border-left:1px solid #dfe9ec;padding:18px}
+.ct-methods a,.ct-exports a {color:#00766a;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.ct-search {position:relative}
+.ct-search svg {position:absolute;left:10px;color:#61808a}
+.ct-search input {padding-left:30px;margin:0}
+.ct-notes {margin:12px 0;font-size:12px;color:#52717f}
+.ct-notes input {margin:0;accent-color:#067663}
+.ct-card {border-top:1px solid #dfe9ec;padding:13px 0;font-size:12px;line-height:1.65;color:#475e6e;overflow-wrap:anywhere}
+.ct-card summary {list-style:none;display:flex;align-items:flex-start;gap:4px;cursor:pointer;font-weight:600;color:#173e4f;font-size:13px}
+.ct-card summary svg {flex-shrink:0;margin-top:4px}
+.ct-card[open] summary svg {transform:rotate(90deg)}
+.ct-card p {margin:8px 0}
+.ct-param-line,.ct-exports {flex-wrap:wrap;margin:12px 0;font-size:12px}
+.ct-param-line span,.ct-exports a {padding:5px 8px;background:#f2f7f8;border-radius:6px;overflow-wrap:anywhere}
+.ct-history select {margin:0;flex:1}
+.ct-results .ct-switch {margin:17px 0 0}
+.ct-report {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.ct-report button {width:100%;padding:0;border:1px solid #dfe9ec;border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+.ct-report img,.ct-full {width:100%;max-height:73vh;object-fit:contain}
+.ct-table {overflow:auto;max-height:330px;border:1px solid #dfe9ec;border-radius:10px}
+.ct-table table {width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.ct-table td,.ct-table th {padding:8px;text-align:left;border-bottom:1px solid #edf2f3}
+.ct-table th {position:sticky;top:0;background:#edf5f6;white-space:nowrap}
+.ct-table tr:hover {background:#ebfaf7}
+.ct-loading {height:3px;margin:8px 0;background:linear-gradient(90deg,#d1e7ea,#119484,#d1e7ea);background-size:200% 100%;animation:ct-flow 1.8s infinite linear}
+@keyframes ct-flow {to{background-position:-200% 0}}
+@media(max-width:900px){.ct-plan,.ct-report {grid-template-columns:1fr}.ct-core,.ct-methods,.ct-results{max-height:none;padding:15px}.ct-bar>span{display:none}.ct-methods {border-top:1px solid #dfe9ec}}
+@media(max-width:600px){.ct-pair,.ct-fields,.ct-grid {grid-template-columns:1fr}.ct-footer,.ct-bar {padding:10px}.ct-title small{margin-left:0}.ct-pair {gap:3px}.ct-switch button{padding:6px 7px}.ct-footer small{max-width:45%}}
+@media(prefers-reduced-motion:reduce){.ct-loading{animation:none}}

@@ -1,0 +1,38 @@
+.queue-scroll .rt-expand td {
+  white-space: normal;
+  max-width: none;
+  background: #f4f9fb;
+  padding: 10px 12px;
+}
+.annotation-workspace .rt-actions { display: grid; justify-items: start; gap: 4px; }
+.annotation-workspace .rt-actions button { font-size: 12px; white-space: nowrap; padding: 3px; }
+.annotation-workspace .rt-actions [aria-expanded=true],.annotation-workspace .rt-focus { color: #007466; font-weight: 650; }
+.annotation-workspace .rt-warn { color: #925018; }
+.annotation-workspace .rt-draft { white-space: normal; min-width: 115px; flex-shrink: 0; max-width: 180px; }
+.review-trace { background: #fff; border: 1px solid #dbe7e8; border-radius: 8px; padding: 10px 12px; display: grid; gap: 8px; font-size: 12px; line-height: 1.6; color: #39546a; min-width: 0; }
+.review-trace p { font-size: 12px; line-height: 1.55; margin: 0; }
+.review-trace .rt-verdict { color: #203f54; font-weight: 600; font-size: 13px; }
+.review-trace .rt-counts { display: flex; gap: 7px; flex-wrap: wrap; }
+.review-trace .rt-counts span { border-radius: 4px; padding: 3px 8px; background: #edf6f6; }
+.review-trace .rt-counts .rt-warn { background: #fff2db; }
+.review-trace .rt-measurements { min-width: 0; }
+.review-trace .rt-measurements > *+* { margin-top: 5px; }
+.review-trace summary { cursor: pointer; color: #006a62; font-weight: 600; }
+.review-trace .rt-scores { overflow: auto; max-height: 230px; font-variant-numeric: tabular-nums; }
+.review-trace .rt-line { display: grid; grid-template-columns: minmax(155px,1fr) 64px 64px 100px minmax(140px,1.25fr); border-bottom: 1px solid #e8eff1; min-width: 535px; align-items: center; }
+.review-trace .rt-line span { padding: 4px; min-width: 0; overflow-wrap: anywhere; }
+.review-trace .rt-head { position: sticky; top: 0; background: #f1f6f8; font-weight: 600; color: #496279; }
+.review-trace .rt-good { color: #007762; font-weight: 650; }
+@media(max-width: 740px) {
+  .annotation-workspace .coarse-result { flex-wrap: wrap; }
+}
+
+/* Keep the expanded evidence within the annotation table, even for long gene lists. */
+.annotation-workspace .queue-scroll table { table-layout: fixed; }
+.annotation-workspace .queue-scroll th:nth-child(1) { width: 50px; }
+.annotation-workspace .queue-scroll th:nth-child(2) { width: 78px; }
+.annotation-workspace .queue-scroll th:nth-child(5) { width: 18%; }
+.annotation-workspace .queue-scroll th:nth-child(6) { width: 12%; }
+.annotation-workspace .queue-scroll th:nth-child(7) { width: 82px; }
+.annotation-workspace .queue-scroll tr.rt-expand td:last-child { white-space: normal; max-width: none; padding: 8px; }
+.annotation-workspace .review-trace { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; white-space: normal; }

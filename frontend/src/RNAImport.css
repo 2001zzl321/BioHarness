@@ -1,0 +1,61 @@
+.rna-import .new-run-inner{max-width:792px}
+.rna-import .create-form{gap:12px}
+.rna-import .create-actions{position:sticky;bottom:0;background:#fff;padding:9px 0 2px;z-index:1;border-top:1px solid #e7eff2}
+.rna-import .dropzone{min-height:90px}
+.rna-import .dropzone.dropping{border-color:#148477;background:#e2f6f2;box-shadow:0 0 0 3px #167e701c}
+.rna-import .dropzone p{max-width:410px;line-height:1.7}
+.rna-import .pick-buttons .button:first-child{background:#106f69;border-color:#106f69;color:white}
+.rna-import .pick-buttons .button:first-child:hover{background:#105d59}
+.rna-import .pick-buttons .button:first-child svg{color:inherit}
+.rna-import .rna-guide,.rna-import .rna-skip{color:#547085;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.rna-import .rna-guide summary,.rna-import .rna-skip summary,.rna-parts summary{cursor:pointer}
+.rna-import .rna-guide p,.rna-import .rna-skip p{margin-top:4px}
+.rna-import .rna-skip{color:#8a5b27;padding:7px 10px;background:#fff8eb;border-radius:7px}
+.rna-import .rna-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,32%);gap:10px}
+.rna-import .rna-options input,.rna-import .rna-options select{font-size:13px}
+.rna-import .rna-manifest{background:white;border:1px solid #d5e5eb;border-radius:10px;font-size:12px;overflow:hidden}
+.rna-manifest>header,.rna-manifest>header>div,.rna-summary,.rna-status,.rna-sample-errors,.rna-progress>div{
+  display:flex;flex-wrap:wrap;align-items:center;gap:7px
+}
+.rna-manifest>header,.rna-summary,.rna-progress>div,.rna-sample-errors{justify-content:space-between}
+.rna-manifest>header{background:#eff7f9;padding:6px 12px;color:#386070}
+.rna-manifest>header strong{color:#153e52;font-size:13px}
+.rna-manifest>header svg{color:#0e7c75}
+.rna-summary{padding:7px 12px;font-size:11.5px;line-height:1.5;color:#506a7b}
+.rna-summary button.text-button{min-height:20px;color:#9b5a23}
+.rna-rows{max-height:clamp(190px,31vh,345px);overflow:auto}
+.rna-sample,.rna-context{border-top:1px solid #e5edf1;padding:8px 10px}
+.rna-sample.excluded{background:#f6f8fa;color:#5e7282}
+.rna-sample.has-issue{background:#fffaf3}
+.rna-sample-line{display:grid;grid-template-columns:18px minmax(100px,1fr) 72px 76px 76px 25px;align-items:center;gap:7px}
+.rna-sample-line input[type=checkbox]{accent-color:#0a8173;margin:0;width:15px;height:15px}
+.rna-sample-line input[type=text]{font-size:13px;min-height:31px;padding:5px 8px;border-color:#dfe8eb;background:#ffffffcb}
+.rna-sample-line small,.rna-format{color:#4c657a;font-size:11.5px;text-align:center}
+.rna-status{color:#0c7664;font-weight:600;font-size:11.5px;justify-content:center;gap:3px}
+.excluded .rna-status{color:#5e7282}
+.has-issue .rna-status,.rna-sample-errors,.rna-errors{color:#994d1e}
+.rna-sample-line .icon-button{min-height:25px;width:25px}
+.rna-sample-errors{font-size:12px;padding-left:25px;margin-top:6px;line-height:1.6;overflow-wrap:anywhere}
+.rna-sample-errors .button{min-height:24px;padding:2px 8px}
+.rna-parts{margin:3px 0 0 25px;color:#5e7688;font-size:11px;min-width:0}
+.rna-parts summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.rna-import .rna-parts .chosen-files,.rna-context .chosen-files{margin:6px 0 0;max-height:155px}
+.rna-import .chosen-files .file-entry{justify-content:space-between;max-width:100%;padding:2px 5px}
+.rna-import .chosen-files .file-entry>span{flex-wrap:wrap;gap:4px;overflow-wrap:anywhere}
+.rna-import .chosen-files .file-entry strong{white-space:normal;max-width:100%}
+.rna-import .chosen-files .file-entry small{max-width:100%}
+.rna-import .rna-errors{background:#fff2ec;padding:8px 12px;line-height:1.55;overflow-wrap:anywhere}
+.rna-progress{font-size:12px;color:#0c7368}
+.rna-progress progress{width:100%;accent-color:#098477;height:8px;margin:5px 0 0}
+@media(max-width:690px){
+  .rna-sample-line{grid-template-columns:18px minmax(0,1fr) 78px 25px;gap:4px}
+  .rna-status{grid-row:1;grid-column:3}
+  .rna-sample-line .icon-button{grid-row:1;grid-column:4}
+  .rna-format{grid-row:2;grid-column:2;text-align:left}
+  .rna-sample-line small{grid-row:2;grid-column:3}
+  .rna-import .rna-options{grid-template-columns:1fr}
+  .rna-import .rna-parts{margin-left:22px}
+  .rna-import .rna-summary{line-height:1.6}
+  .rna-import .dropzone .pick-buttons{width:100%;justify-content:center}
+}
+
