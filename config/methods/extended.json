@@ -1,0 +1,873 @@
+[
+  {
+    "id": "lr.atlas",
+    "title": "全体互作网络的方向与得分",
+    "tools": [
+      "lr"
+    ],
+    "keywords": [
+      "全体互作",
+      "多群通讯",
+      "全体网络",
+      "全体细胞",
+      "所有细胞",
+      "互作网络",
+      "通讯网络",
+      "互作强度",
+      "互作数量",
+      "总分",
+      "网络边",
+      "几何均值",
+      "聚合分数",
+      "自环",
+      "lr_self",
+      "lr_top",
+      "connectomeDB2020",
+      "NATMI",
+      "all cell types",
+      "communication network",
+      "interaction network",
+      "edge weight",
+      "ligand-receptor score"
+    ],
+    "summary": "每条边从表达配体的群指向表达受体的群。候选数统计通过筛选的配体受体对。每对取两侧全群平均 CP10K 的几何均值，包含未检出细胞。边的总分是该方向各对分数之和。",
+    "scope": "本机人类 RNA 多群共表达筛查。参考表为 NATMI 仓库的 connectomeDB2020，收录 2,293 对。",
+    "parameters": "默认关闭自环。每方向前 10 对仅用于预览，调小展示数不影响总分和 CSV 明细。",
+    "limitations": "引用对应基因对来源。总分是本机定义，受候选数影响，不是显著性、激活概率或实测信号强度。",
+    "source": "NATMI · connectomeDB2020 参考表",
+    "year": "2020",
+    "url": "https://github.com/asrhou/NATMI/blob/f35f677cb2e4c8a176a6c5501a9483c9e28661a1/README.md#L92-L98",
+    "evidence_type": "implementation",
+    "version": "connectomeDB2020 · f35f677c",
+    "locator": "README §3.2 · lrdbs/lrc2p.csv"
+  },
+  {
+    "id": "lr.coverage",
+    "title": "多群互作的细胞数门槛与敏感性",
+    "tools": [
+      "lr"
+    ],
+    "keywords": [
+      "最小细胞数",
+      "每群下限",
+      "互作阈值",
+      "每群细胞数",
+      "稀有细胞",
+      "稀有亚群",
+      "漏掉小群",
+      "稀有群",
+      "lr_min_cells",
+      "min.cells",
+      "small clusters",
+      "rare cell types",
+      "minimum cells",
+      "cellchat"
+    ],
+    "summary": "先核对各群细胞数与供体覆盖，再比较改变最低细胞数和双侧检出率后仍保留的方向。区分被排除的群和通过规模要求但无候选的群。",
+    "scope": "本机多群模式。CellChat 源码提供按群规模过滤的参考。",
+    "parameters": "本机默认每群至少 10 个细胞，恰好 10 个可保留。所引 CellChat 源码的 min.cells 默认 10，实际排除小于或等于该值的群。",
+    "limitations": "这两种口径有差异。选择更低门槛会增加小群波动。仅在选择 CellChat 引擎时另算通讯概率。",
+    "source": "CellChat · filterCommunication",
+    "year": "",
+    "url": "https://github.com/jinworks/CellChat/blob/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/R/modeling.R#L908-L920",
+    "evidence_type": "implementation",
+    "version": "75253cd0",
+    "locator": "R/modeling.R · filterCommunication"
+  },
+  {
+    "id": "lr.subtype",
+    "title": "聚焦亚簇与其他细胞群的双向互作",
+    "tools": [
+      "lr"
+    ],
+    "keywords": [
+      "亚簇互作",
+      "亚群互作",
+      "亚型互作",
+      "焦点群",
+      "焦点互作",
+      "指定亚簇",
+      "父群重叠",
+      "亚簇和",
+      "亚簇与",
+      "分亚群后",
+      "聚焦",
+      "父群",
+      "focus",
+      "subcluster interaction",
+      "subtype communication",
+      "source target",
+      "sources.use",
+      "targets.use"
+    ],
+    "summary": "选一个有来源记录的亚簇作为焦点，再选彼此不重叠的比较群。检查父群标签、原始簇号和细胞编号是否能对上，分别查看流入和流出。",
+    "scope": "本机焦点网络。CellChat 教程示范了按发送群和接收群选取局部网络。",
+    "parameters": "本机只比较涉及焦点的方向。若开启自环，只添加焦点自身的共表达。亚簇和包含它的完整父群不能同时入选。",
+    "limitations": "父群和子群共用细胞会重复计数。亚簇需要独立注释证据，不能仅凭编号推断身份。自环也不能证明单一细胞自分泌。",
+    "source": "CellChat · subsetCommunication",
+    "year": "",
+    "url": "https://github.com/jinworks/CellChat/blob/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/tutorial/CellChat-vignette.Rmd#L214-L225",
+    "evidence_type": "implementation",
+    "version": "75253cd0",
+    "locator": "CellChat-vignette.Rmd · subsetCommunication"
+  },
+  {
+    "id": "lr.replicates",
+    "title": "跨样本通讯比较需要独立重复",
+    "tools": [
+      "lr"
+    ],
+    "keywords": [
+      "多样本通讯",
+      "样本间通讯",
+      "差异通讯",
+      "通讯差异",
+      "比较互作",
+      "差异互作",
+      "多样本互作",
+      "供者间互作",
+      "跨样本",
+      "LIANA+",
+      "LIANA",
+      "multi-sample communication",
+      "condition-specific interactions"
+    ],
+    "summary": "按样本分别核对发送群和接收群共存、群规模、表达覆盖及候选排序。比较条件时，保留每位供者的信息并检查方向一致性。",
+    "scope": "研究疾病组和对照组的通讯差异。LIANA+ 论文介绍多样本建模与空间证据结合。",
+    "parameters": "确定样本和群的纳入规则，记录配对关系及每个方向的有效样本数。缺失群体与观测到零候选要分别标记。",
+    "limitations": "本机合并网络不提供样本间差异显著性，也不会自动运行 LIANA+。不能把每个细胞当成独立患者。",
+    "source": "Dimitrov 等 · Nature Cell Biology",
+    "year": "2024",
+    "url": "https://www.nature.com/articles/s41556-024-01469-w",
+    "evidence_type": "paper",
+    "version": "2024",
+    "locator": "LIANA+ · multi-view factor analysis"
+  },
+  {
+    "id": "multiome.input",
+    "title": "核对同细胞 RNA 与 ATAC 配对",
+    "tools": [
+      "multiome"
+    ],
+    "keywords": [
+      "多组学",
+      "配套",
+      "配对",
+      "细胞名字",
+      "配对条形码",
+      "barcode",
+      "barcodes",
+      "配对RNA",
+      "feature-barcode",
+      "10x multiome",
+      "rna atac",
+      "scatac-seq",
+      "cell ranger arc",
+      "peaks",
+      "gene expression"
+    ],
+    "summary": "10x ARC 矩阵以条形码为列，Gene Expression 和 Peaks 是不同特征类型。先确定同一文库和细胞，再把 RNA 标签映射到对应的 ATAC 列。",
+    "scope": "同细胞测得的 RNA+ATAC 稀疏计数。分开的矩阵应先核对样本和文库标识。",
+    "parameters": "列出两端重复键、唯一匹配数和未匹配数。不要按行号合并或直接去掉条形码后缀后跨样本拼接。",
+    "limitations": "相同的裸条形码不能证明不同实验测了同一细胞。读到 Peaks 不代表已经完成 ATAC 质控或联合降维。",
+    "source": "10x Genomics · Cell Ranger ARC",
+    "year": "",
+    "url": "https://www.10xgenomics.com/support/software/cell-ranger-arc/latest/analysis/outputs/feature-barcode-matrices",
+    "evidence_type": "documentation",
+    "version": "ARC · latest",
+    "locator": "Feature-Barcode Matrices · MEX format"
+  },
+  {
+    "id": "multiome.wnn",
+    "title": "加权近邻联合 RNA、ATAC 或抗体标签",
+    "tools": [
+      "multiome",
+      "cite"
+    ],
+    "keywords": [
+      "WNN",
+      "多模态整合",
+      "联合降维",
+      "加权近邻",
+      "加权最近邻",
+      "联合聚类",
+      "模态权重",
+      "weighted nearest neighbor",
+      "FindMultiModalNeighbors",
+      "multimodal neighbors"
+    ],
+    "summary": "对每种模态独立预处理和降维，再估计各细胞的模态权重，构建联合邻居图。对照单独 RNA 和另一模态的邻域结构。",
+    "scope": "同一批细胞的 RNA+ATAC 或 RNA+ADT。Seurat 演示了两类数据。",
+    "parameters": "按模态选择表示与维度。分别检查深度、模态权重及稀有群的邻域稳定性，记录降维和构图设置。",
+    "limitations": "需要可靠的同细胞配对。不能将不配对的细胞任意补齐来满足 WNN 的输入要求。该卡介绍外部方法。",
+    "source": "Seurat · WNN analysis",
+    "year": "",
+    "url": "https://satijalab.org/seurat/articles/weighted_nearest_neighbor_analysis",
+    "evidence_type": "protocol",
+    "version": "Seurat 在线教程",
+    "locator": "WNN analysis of 10x Multiome, RNA + ATAC"
+  },
+  {
+    "id": "multiome.transfer",
+    "title": "非配对 RNA 与 ATAC 的标签转移",
+    "tools": [
+      "multiome"
+    ],
+    "keywords": [
+      "非配对",
+      "未配对",
+      "不配对",
+      "不配套",
+      "非配套",
+      "标签转移",
+      "映射标签",
+      "基因活性",
+      "锚点",
+      "unpaired",
+      "label transfer",
+      "TransferData",
+      "GeneActivity",
+      "anchor transfer",
+      "reference mapping",
+      "signac"
+    ],
+    "summary": "对不共享细胞身份的实验，先从 ATAC 估计基因活性，再与 RNA 参考匹配共同特征和锚点，得到候选标签与分数。",
+    "scope": "两种测序来自不同细胞，且组织、状态和参考覆盖有重合。",
+    "parameters": "核对物种、基因组版本、基因注释、共享特征和低置信度标签。按群查看预测分数，保留不确定的群。",
+    "limitations": "基因活性是间接估计。参考缺失的稀有类型可能被强制匹配。预测标签不能转化为细胞之间的一一配对。",
+    "source": "Seurat · scRNA-seq + scATAC-seq integration",
+    "year": "",
+    "url": "https://satijalab.org/seurat/articles/atacseq_integration_vignette.html",
+    "evidence_type": "protocol",
+    "version": "Seurat 在线教程",
+    "locator": "GeneActivity · FindTransferAnchors · TransferData"
+  },
+  {
+    "id": "multiome.bridge",
+    "title": "部分配对实验中的缺失模态",
+    "tools": [
+      "multiome"
+    ],
+    "keywords": [
+      "桥接",
+      "部分配对",
+      "缺失模态",
+      "联合表示",
+      "模态缺失",
+      "MultiVI",
+      "partial pairing",
+      "partially paired",
+      "missing modality",
+      "paired and unpaired"
+    ],
+    "summary": "MultiVI 借助配对细胞学习 RNA 和 ATAC 的共同表示，也可纳入只测一种模态的细胞。先检查桥接样本是否覆盖主要群体和条件。",
+    "scope": "同时持有配对细胞与单模态数据时的外部整合方案。",
+    "parameters": "核对配对比例、批次分布及共同峰集合。可在部分已知配对的细胞中遮蔽一个模态，评估恢复效果。",
+    "limitations": "推断的缺失模态不能充当实测结果。共同表示需要跨样本验证，单看混合的 UMAP 不足以确认正确性。",
+    "source": "Ashuach 等 · Nature Methods",
+    "year": "2023",
+    "url": "https://www.nature.com/articles/s41592-023-01909-9",
+    "evidence_type": "paper",
+    "version": "2023",
+    "locator": "MultiVI integrates paired and unpaired samples"
+  },
+  {
+    "id": "grn.enhancer",
+    "title": "SCENIC+ 的增强子调控证据",
+    "tools": [
+      "grn",
+      "multiome"
+    ],
+    "keywords": [
+      "SCENIC+",
+      "scenicplus",
+      "eGRN",
+      "eRegulon",
+      "增强子",
+      "染色质调控",
+      "enhancer",
+      "region to gene"
+    ],
+    "summary": "SCENIC+ 结合可及性、基因表达和基序信息，提出转录因子、候选调控区域和靶基因间的联系。",
+    "scope": "同时具备 RNA 与 ATAC 证据，关注增强子调控的外部推断方案。",
+    "parameters": "先核对参考组装、峰坐标、基序库、基因注释和两模态映射关系，记录所用版本。",
+    "limitations": "只有 RNA 时不能提供实测可及性证据。预测关系需要独立复核，不能由配体受体网络替代。",
+    "source": "Bravo González-Blas 等 · Nature Methods",
+    "year": "2023",
+    "url": "https://www.nature.com/articles/s41592-023-01938-4",
+    "evidence_type": "paper",
+    "version": "2023",
+    "locator": "SCENIC+ · enhancer-driven GRNs"
+  },
+  {
+    "id": "cite.input",
+    "title": "辨认 CITE-seq 抗体标签与 RNA 的对应关系",
+    "tools": [
+      "cite"
+    ],
+    "keywords": [
+      "CITE-seq",
+      "CITEseq",
+      "抗体标签",
+      "蛋白标签",
+      "抗体捕获",
+      "表面蛋白",
+      "ADT",
+      "Antibody Capture",
+      "antibody derived tag",
+      "抗体衍生标签",
+      "RNA蛋白"
+    ],
+    "summary": "区分 RNA、抗体标签和其他特征类型。用同一文库的细胞标识对齐 RNA 和 ADT，保持不同测量层与各自的特征名。",
+    "scope": "以寡核苷酸标记抗体测量蛋白的单细胞测序。Seurat 教程分别建立 RNA 和 ADT 测量层。",
+    "parameters": "核对细胞集合与顺序、抗体面板、同型对照和命名冲突，再决定各层的归一化方法。",
+    "limitations": "抗体面板只覆盖测量范围内的蛋白。无法将 ADT 数值当成无偏的全蛋白质组丰度。",
+    "source": "Seurat · Multimodal data analysis",
+    "year": "",
+    "url": "https://satijalab.org/seurat/articles/multimodal_vignette",
+    "evidence_type": "protocol",
+    "version": "Seurat 在线教程",
+    "locator": "Set up a Seurat object with the RNA and ADT data"
+  },
+  {
+    "id": "cite.noise",
+    "title": "空液滴与抗体背景校正",
+    "tools": [
+      "cite"
+    ],
+    "keywords": [
+      "空液滴",
+      "空滴",
+      "抗体背景",
+      "环境抗体",
+      "抗体噪声",
+      "ADT去噪",
+      "ADT背景",
+      "同型对照",
+      "dsb",
+      "ambient antibody",
+      "isotype",
+      "empty droplets",
+      "ADT normalization"
+    ],
+    "summary": "液滴中游离抗体可抬高背景。dsb 利用空液滴估计蛋白特异背景，并可结合阴性信号与同型对照估计细胞间技术变异。",
+    "scope": "有原始抗体计数的液滴型 CITE-seq，重点是区分背景和表面蛋白信号。",
+    "parameters": "保留未过滤矩阵，核对同批次空液滴的选取和抗体对照。分蛋白比较校正前后阴性群和已知阳性群。",
+    "limitations": "仅有过滤后的细胞矩阵时，不能声称已按原始方案估计空液滴背景。不得用零矩阵代替背景实测值。",
+    "source": "Mulè 等 · Nature Communications",
+    "year": "2022",
+    "url": "https://www.nature.com/articles/s41467-022-29356-8",
+    "evidence_type": "paper",
+    "version": "2022",
+    "locator": "dsb · ambient correction and denoising"
+  },
+  {
+    "id": "spatial.input",
+    "title": "Visium 空间转录组定位与图像对齐",
+    "tools": [
+      "spatial"
+    ],
+    "keywords": [
+      "空间转录组",
+      "空间坐标",
+      "切片对齐",
+      "空间转录",
+      "图像比例",
+      "定位文件",
+      "visium",
+      "spatial transcriptomics",
+      "tissue_positions",
+      "Space Ranger",
+      "scalefactors",
+      "spot",
+      "parquet",
+      "Visium HD"
+    ],
+    "summary": "按条形码对齐表达列和组织位置。原图中的列像素坐标对应 x，行像素坐标对应 y。缩放图像时必须使用对应图层的比例因子。",
+    "scope": "10x Visium 与 Visium HD。处理前按切片区分坐标系，核对组织内标志。",
+    "parameters": "Space Ranger 2.0 起常规位置表带表头，早期为 tissue_positions_list.csv。HD 位置表可为 Parquet。按实际格式处理。",
+    "limitations": "仅有表达矩阵不能恢复切片位置。像素和微米不能直接混用。缺少图像时无法复核组织图像配准。",
+    "source": "10x Genomics · Space Ranger",
+    "year": "",
+    "url": "https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/outputs/spatial-outputs",
+    "evidence_type": "documentation",
+    "version": "Space Ranger · latest",
+    "locator": "Spatial outputs · tissue_positions"
+  },
+  {
+    "id": "spatial.graph",
+    "title": "空间邻接图取决于坐标与尺度",
+    "tools": [
+      "spatial"
+    ],
+    "keywords": [
+      "空间邻接",
+      "空间距离",
+      "空间邻域",
+      "空间图",
+      "邻域半径",
+      "空间邻居图",
+      "空间近邻",
+      "切片半径",
+      "半径",
+      "spatial_neighbors",
+      "spatial graph",
+      "spatial neighbors",
+      "radius",
+      "grid",
+      "squidpy"
+    ],
+    "summary": "规则阵列可以按格点和邻环建图。不规则坐标可按近邻数、距离半径或 Delaunay 三角剖分构图。先把邻边叠加在组织图上检查。",
+    "scope": "已有可靠组织坐标和切片分组的空间样本。构图应对每张切片分别进行。",
+    "parameters": "记录坐标单位、半径或邻居数、格点环数和孤点比例。比较相邻尺度下结论是否稳定。",
+    "limitations": "表达空间的 UMAP 邻近不能代替物理邻近。规则格点模式可能忽略半径设置，需按软件版本核对构图接口。",
+    "source": "Squidpy · spatial_neighbors",
+    "year": "",
+    "url": "https://squidpy.scverse.org/en/stable/api/squidpy.gr.spatial_neighbors.html",
+    "evidence_type": "documentation",
+    "version": "Squidpy · stable",
+    "locator": "Graph construction modes"
+  },
+  {
+    "id": "spatial.niche",
+    "title": "邻域富集与空间互作证据",
+    "tools": [
+      "spatial"
+    ],
+    "keywords": [
+      "邻域富集",
+      "空间互作",
+      "空间通讯",
+      "空间共定位",
+      "空间邻近",
+      "细胞邻域",
+      "空间生态位",
+      "neighborhood enrichment",
+      "nhood_enrichment",
+      "spatial interaction",
+      "colocalization",
+      "spatial niche"
+    ],
+    "summary": "在已核验的空间邻接图上统计类型对。通过标签置换构造参照，评估哪些类型比随机预期更常相邻。",
+    "scope": "已标注空间细胞或位置，且置换分组与实验设计一致。此处介绍外部分析方法。",
+    "parameters": "记录图定义、标签层级、置换次数、随机种子、软件版本和各切片参与计数的群规模。",
+    "limitations": "稀有类型的参照分布可能退化。邻近富集只支持空间关联，不能证明信号方向或配体受体结合。",
+    "source": "Squidpy · nhood_enrichment",
+    "year": "",
+    "url": "https://squidpy.scverse.org/en/stable/api/squidpy.gr.nhood_enrichment.html",
+    "evidence_type": "documentation",
+    "version": "Squidpy · stable",
+    "locator": "Neighborhood enrichment · permutations"
+  },
+  {
+    "id": "spatial.deconvolution",
+    "title": "空间点位的细胞组成估计",
+    "tools": [
+      "spatial"
+    ],
+    "keywords": [
+      "空间解卷积",
+      "空间去卷积",
+      "解卷积",
+      "空间映射",
+      "空间比例",
+      "细胞丰度",
+      "cell2location",
+      "RCTD",
+      "spot deconvolution",
+      "deconvolution",
+      "cell abundance"
+    ],
+    "summary": "混合点位可能包含多类细胞。cell2location 借助单细胞参考表达估计点位细胞类型丰度，并建模平台差异等技术因素。",
+    "scope": "组织和物种匹配、细胞类型覆盖充分的单细胞参考和空间表达数据。",
+    "parameters": "检查共同基因、参考标签分辨率和每个位置的预期细胞数。与组织学结构及保留标记交叉核对估计结果。",
+    "limitations": "参考缺失的细胞类型可能被误分给相近类型。丰度估计不能解析每个细胞的精确位置。",
+    "source": "Kleshchevnikov 等 · Nature Biotechnology",
+    "year": "2022",
+    "url": "https://www.nature.com/articles/s41587-021-01139-4",
+    "evidence_type": "paper",
+    "version": "2022",
+    "locator": "Cell2location · spatial mapping"
+  },
+  {
+    "id": "proteomics.ms",
+    "title": "识别蛋白质组学的定量层级与设计",
+    "tools": [
+      "proteomics"
+    ],
+    "keywords": [
+      "蛋白质组",
+      "蛋白组",
+      "质谱",
+      "蛋白丰度",
+      "蛋白定量",
+      "肽段",
+      "质谱蛋白",
+      "蛋白差异",
+      "差异蛋白",
+      "MSstats",
+      "proteomics",
+      "mass spectrometry",
+      "peptide",
+      "DIA",
+      "DDA",
+      "SRM",
+      "LC-MS",
+      "LFQ",
+      "TMT"
+    ],
+    "summary": "先区分蛋白、肽段和离子层级，核对输入为原始强度、对数强度还是比值。MSstats 系列面向不同质谱设计提供相应统计方法。",
+    "scope": "有样本、条件、生物学重复和运行批次说明的质谱定量表。先区分无标记与标记定量。",
+    "parameters": "保留蛋白标识和样本映射，记录预处理、归一化、批次与对比设计。先核对表格是否已经取对数，避免重复转换。",
+    "limitations": "技术重复不能替代生物学重复。不能把质谱强度直接作为单细胞 RNA 的 UMI 计数。要运行 MSstats，请从多组学分析导入肽段长表。",
+    "source": "Vitek Lab · MSstats",
+    "year": "",
+    "url": "https://github.com/Vitek-Lab/MSstats/blob/81667d92e9e40969dbabe048f6b1af822496bc77/README.md#L11-L36",
+    "evidence_type": "implementation",
+    "version": "81667d92",
+    "locator": "README · MSstats family"
+  },
+  {
+    "id": "proteomics.missing",
+    "title": "蛋白强度缺失与插补敏感性",
+    "tools": [
+      "proteomics"
+    ],
+    "keywords": [
+      "缺失值",
+      "缺失机制",
+      "蛋白缺失",
+      "插补",
+      "填补",
+      "检测下限",
+      "左删失",
+      "MNAR",
+      "MAR",
+      "DEP",
+      "missing values",
+      "imputation",
+      "left censored"
+    ],
+    "summary": "分别按样本、处理组和强度检查缺失比例。区分随机缺失与可能由检测下限造成的缺失，再确定过滤、缺失建模或插补策略。",
+    "scope": "蛋白定量表存在空值或未检出时。参考 DEP 教程的缺失模式诊断。",
+    "parameters": "记录每组最少有效重复数、插补假设和随机种子。对照未插补或其他合理策略下的差异方向。",
+    "limitations": "一律填零或填很小的数可能制造组间差异。单看缺失模式不能完全确定缺失机制。",
+    "source": "Bioconductor · DEP",
+    "year": "",
+    "url": "https://bioconductor.org/packages/release/bioc/vignettes/DEP/inst/doc/DEP.html",
+    "evidence_type": "protocol",
+    "version": "Bioconductor · release",
+    "locator": "§4.6 Filter on missing values · §4.8 Impute data"
+  },
+  {
+    "id": "proteomics.scp",
+    "title": "单细胞质谱的技术变异与批次设计",
+    "tools": [
+      "proteomics"
+    ],
+    "keywords": [
+      "单细胞蛋白质组",
+      "单细胞质谱",
+      "单细胞蛋白组",
+      "载体通道",
+      "同位素标记",
+      "SCP",
+      "SCoPE2",
+      "single-cell proteomics",
+      "carrier channel"
+    ],
+    "summary": "以单细胞质谱为单位，核对空白与参考样品、每细胞鉴定深度、定量精度和运行间批次。采用等标标签时另查载体与参考通道设计。",
+    "scope": "单细胞质谱质量复核。抗体标签测序需要不同的质量指标。",
+    "parameters": "记录每个条件的独立样本、定量覆盖和批次分配，比较批次内与批次间的一致性。尽量平衡不同条件在批次中的分布。",
+    "limitations": "共同的技术偏差可能产生虚假的可重复性。只看蛋白鉴定数不足以判断定量质量。",
+    "source": "Gatto 等 · Nature Methods",
+    "year": "2023",
+    "url": "https://www.nature.com/articles/s41592-023-01785-3",
+    "evidence_type": "paper",
+    "version": "2023",
+    "locator": "Initial recommendations · Batch effects"
+  },
+  {
+    "id": "de.nested",
+    "title": "患者、重复测量与混合效应",
+    "tools": [
+      "de"
+    ],
+    "keywords": [
+      "嵌套",
+      "混合效应",
+      "随机效应",
+      "重复测量",
+      "层级模型",
+      "配对设计",
+      "同一患者",
+      "同一供者",
+      "random effects",
+      "mixed effects",
+      "hierarchical model",
+      "pseudoreplication"
+    ],
+    "summary": "同一患者的许多细胞共享个体差异。若研究患者层面的处理效应，需要显式考虑样本内相关性，可考虑合适的混合效应模型。",
+    "scope": "同一供者有多个观测值，或处理前后重复测量，需要预先明确独立实验单元。",
+    "parameters": "记录患者、采样时间、组织、处理和批次的对应关系。检查模型能否区分处理效应与个体差异。",
+    "limitations": "将单个患者的细胞随机拆成多份不会产生新的生物学重复。缺少独立重复时应限于描述。",
+    "source": "Zimmerman 等 · Nature Communications",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33531494/",
+    "evidence_type": "paper",
+    "version": "2021",
+    "locator": "A practical solution to pseudoreplication bias"
+  },
+  {
+    "id": "batch.metrics",
+    "title": "批次混合和细胞身份要分别评估",
+    "tools": [
+      "batch"
+    ],
+    "keywords": [
+      "过度校正",
+      "过整合",
+      "整合质量",
+      "批次混合",
+      "生物保真度",
+      "批次指标",
+      "scib",
+      "kbet",
+      "ilisi",
+      "clisi",
+      "biological conservation",
+      "batch mixing",
+      "overcorrection"
+    ],
+    "summary": "分别衡量同一类型跨批次的混合和不同类型的分离。对照未整合数据，检查稀有群、已知标记和条件特异群有无损失。",
+    "scope": "为不同校正方法或整合参数做对照。scIB 提供分开评估批次与生物学保留的指标。",
+    "parameters": "按可比较群和供者报告覆盖与局部邻域。保留未整合结果，记录各指标方向和所用表示层。",
+    "limitations": "并非每个群都应包含全部批次。若真实类型只在一个条件出现，最大化混合可能抹去差异。",
+    "source": "Theis Lab · scIB",
+    "year": "",
+    "url": "https://github.com/theislab/scib/blob/cd67913396b4c0430710b3d90f1d1841f5fa4468/README.md#L76-L96",
+    "evidence_type": "implementation",
+    "version": "cd679133",
+    "locator": "scib.metrics · Biological conservation and Batch correction"
+  },
+  {
+    "id": "graph.robustness",
+    "title": "分辨率的敏感性与亚群稳定性",
+    "tools": [
+      "leiden",
+      "subcluster"
+    ],
+    "keywords": [
+      "参数敏感性",
+      "敏感性分析",
+      "稳健性",
+      "聚类稳定性",
+      "亚群稳定性",
+      "小簇稳定性",
+      "参数扫描",
+      "分辨率选择",
+      "重采样",
+      "子抽样",
+      "choosER",
+      "clustering stability",
+      "robustness",
+      "parameter sensitivity",
+      "subsampling"
+    ],
+    "summary": "在多个分辨率和重抽样数据中比较同一批细胞是否稳定地分在一起。关注持续出现的小群和容易被拆分、合并的群。",
+    "scope": "评估某一聚类参数对不同细胞类型是否都合适。chooseR 论文给出了重采样评估思路。",
+    "parameters": "先固定预处理和邻居图比较分辨率，再单独改变种子或样本构成，按簇核对标记及样本覆盖。该流程需要多次对照。",
+    "limitations": "稳定性不等于生物学正确性。单一全局参数可能无法同时分清所有谱系，不能仅按簇数选择。",
+    "source": "Patterson-Cross 等 · BMC Bioinformatics",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33522897/",
+    "evidence_type": "paper",
+    "version": "2021",
+    "locator": "chooseR · subsampling-based robustness metrics"
+  },
+  {
+    "id": "lr.liana",
+    "title": "LIANA+ 的 CellPhoneDB 置换结果怎么看",
+    "tools": [
+      "lr"
+    ],
+    "keywords": [
+      "LIANA+ 置换",
+      "LIANA 显著性",
+      "cellphonedb pvals",
+      "lr_perms"
+    ],
+    "summary": "比较固定群标签下的配体和受体表达与随机换标后的分数。本版在 LIANA+ 中运行 CellPhoneDB 方法。",
+    "scope": "单样本。配对来自本地 connectomeDB2020，经预筛后送入引擎。",
+    "parameters": "本机默认 999 次，最低经验 P 为 0.001。分数取两端 log1p(CP10K) 均值的算术平均，随后由工作台统一作 BH 校正。",
+    "limitations": "未运行多方法共识。相同的最低 P 无法区分效应强弱，应同时核对分数和独立样本。",
+    "source": "LIANA+ · Basic usage",
+    "year": "",
+    "url": "https://liana.scverse.org/en/stable/tutorials/notebooks/basic_usage.html",
+    "evidence_type": "documentation",
+    "version": "1.6.1 · 本机验证",
+    "locator": "Single methods · CellPhoneDB"
+  },
+  {
+    "id": "lr.cellchat",
+    "title": "CellChat 的通讯概率与置换检验",
+    "tools": [
+      "lr"
+    ],
+    "keywords": [
+      "CellChat",
+      "triMean",
+      "computeCommunProb",
+      "nboot",
+      "CellChatDB"
+    ],
+    "summary": "按 CellChatDB 的配体、受体和复合物定义，用群表达量估计来源和接收群之间的通讯概率。",
+    "scope": "人类、单样本、已注释的细胞群。",
+    "parameters": "本机选择 triMean 和 population.size = FALSE。置换次数默认 999，双侧检出比例参数用于过表达预筛。",
+    "limitations": "原始统计按严格大于计算，平局较多时需要复核。勿将通讯概率解释为两细胞实际发生接触的频率。",
+    "source": "Jin 等 · Nature Communications",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33597522/",
+    "evidence_type": "paper",
+    "version": "2021 · 本机验证 1.6.1",
+    "locator": "Methods · inference of communication probability"
+  },
+  {
+    "id": "stats.permutation",
+    "title": "随机置换的 P 值为何有下限",
+    "tools": [
+      "de"
+    ],
+    "keywords": [
+      "最小经验 P",
+      "置换下限",
+      "置换次数",
+      "经验P值",
+      "permutation p-value"
+    ],
+    "summary": "在随机抽取置换的检验中计入观测排列，避免有限置换给出零概率。",
+    "scope": "抽样置换检验。穷举全部排列时需根据完整零分布计算。",
+    "parameters": "本机通讯统计按 (b+1)/(B+1) 换算，B 为抽样次数，b 为原引擎的尾部次数。",
+    "limitations": "若原方法没有把平局计入尾部，加一也无法纠正平局偏差。供体分组的置换单位另行核对。",
+    "source": "Phipson 与 Smyth · Stat Appl Genet Mol Biol",
+    "year": "2010",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21044043/",
+    "evidence_type": "paper",
+    "version": "2010",
+    "locator": "Abstract · randomly drawn permutations"
+  },
+  {
+    "id": "multiome.muon",
+    "title": "Muon 的多模态近邻图",
+    "tools": [
+      "multiome",
+      "cite"
+    ],
+    "keywords": [
+      "Muon",
+      "mu.pp.neighbors",
+      "MuData",
+      "模态近邻"
+    ],
+    "summary": "在同一批细胞上为各个模态建图，再估计多模态近邻。",
+    "scope": "同细胞 RNA 与 ATAC 或 ADT。需保留条码后缀并核对来源。",
+    "parameters": "本机 k 默认 15，范围 3 至 50。核对各单模态的邻域结构与联合图连通性。",
+    "limitations": "工作台输出联合图的谱坐标。未配对的同名条码不可直接使用。",
+    "source": "Muon · neighbors",
+    "year": "",
+    "url": "https://muon.scverse.org/stable/api/generated/muon.pp.neighbors.html",
+    "evidence_type": "documentation",
+    "version": "0.2.2 · 本机验证",
+    "locator": "muon.pp.neighbors · n_neighbors"
+  },
+  {
+    "id": "cite.totalvi",
+    "title": "totalVI 的 RNA 与抗体联合表示",
+    "tools": [
+      "cite"
+    ],
+    "keywords": [
+      "totalVI",
+      "scvi-tools",
+      "CITE-seq 联合",
+      "蛋白背景模型"
+    ],
+    "summary": "把匹配的 RNA 和蛋白计数输入联合概率模型，提取每个细胞的低维表示。",
+    "scope": "配对 RNA 与 ADT 原始计数。",
+    "parameters": "本机可调训练轮数。在比较不同设置时记录输入、轮数、随机种子和模型版本。",
+    "limitations": "短轮数适合检查流程。需另查收敛和生物学一致性，不能推断已消除批次影响。",
+    "source": "scvi-tools · totalVI",
+    "year": "",
+    "url": "https://docs.scvi-tools.org/en/stable/user_guide/models/totalvi.html",
+    "evidence_type": "documentation",
+    "version": "1.5.3 · 本机验证",
+    "locator": "totalVI · generative process"
+  },
+  {
+    "id": "spatial.knn",
+    "title": "Squidpy 构建单张切片的 k 近邻图",
+    "tools": [
+      "spatial"
+    ],
+    "keywords": [
+      "Squidpy kNN",
+      "spatial_neighbors_knn",
+      "空间 k 近邻"
+    ],
+    "summary": "按切片上每个观测点的位置确定最近的 k 个点，汇总邻接关系。",
+    "scope": "单张切片，坐标单位一致。",
+    "parameters": "选择小于观测点总数的 k。结合组织空洞、边界和不同 k 下的稳定性检查连边。",
+    "limitations": "固定邻居数可能连接相距较远的点。空间接近无法直接确认细胞通讯。",
+    "source": "Squidpy · spatial_neighbors_knn",
+    "year": "",
+    "url": "https://squidpy.scverse.org/en/stable/api/squidpy.gr.spatial_neighbors_knn.html",
+    "evidence_type": "documentation",
+    "version": "1.8.4 · 本机验证",
+    "locator": "gr.spatial_neighbors_knn · n_neighs"
+  },
+  {
+    "id": "proteomics.msstats",
+    "title": "MSstats 从肽段到组间比较",
+    "tools": [
+      "proteomics"
+    ],
+    "keywords": [
+      "MSstats",
+      "dataProcess",
+      "groupComparison",
+      "肽段长表"
+    ],
+    "summary": "先汇总同一蛋白的肽段信号，再估计两组的丰度差异。",
+    "scope": "无标记质谱肽段长表。需区分运行编号和生物学重复。",
+    "parameters": "本机对原始强度取 log2，等中位数标准化，TMP 汇总，MBimpute 关闭，对比定义为 B 减 A。",
+    "limitations": "选择等中位数归一化前需检查全局丰度漂移。仅纳入拟合成功且数值有效的结果。",
+    "source": "Bioconductor · MSstats",
+    "year": "",
+    "url": "https://bioconductor.org/packages/release/bioc/html/MSstats.html",
+    "evidence_type": "documentation",
+    "version": "4.14.2 · 本机验证",
+    "locator": "Vignettes · dataProcess / groupComparison"
+  },
+  {
+    "id": "proteomics.welch",
+    "title": "蛋白宽表的 Welch 检验",
+    "tools": [
+      "proteomics"
+    ],
+    "keywords": [
+      "Welch",
+      "ttest_ind",
+      "蛋白宽表"
+    ],
+    "summary": "逐个蛋白比较两个独立样本组的均值，允许两组方差不同。",
+    "scope": "原始强度或 log2 尺度的定量表，独立重复。原始尺度按零值缺失处理后取 log2。",
+    "parameters": "使用双侧检验和不等方差设定。工作台对有效检验结果做 BH 校正。",
+    "limitations": "重复测量或配对样本不能直接使用此入口。应先核对缺失模式与每组有效重复数。",
+    "source": "SciPy · ttest_ind",
+    "year": "",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html",
+    "evidence_type": "documentation",
+    "version": "SciPy · stable",
+    "locator": "Parameters · equal_var"
+  }
+]

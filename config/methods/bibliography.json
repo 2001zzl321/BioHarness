@@ -1,0 +1,170 @@
+[
+  {
+    "pmid": "39223377",
+    "pmcid": "PMC11392821",
+    "doi": "10.1038/s41556-024-01469-w",
+    "title": "LIANA+ provides an all-in-one framework for cell-cell communication inference.",
+    "pubYear": "2024",
+    "journalTitle": "Nat Cell Biol"
+  },
+  {
+    "pmid": "37443338",
+    "pmcid": "PMC10482700",
+    "doi": "10.1038/s41592-023-01938-4",
+    "title": "SCENIC+: single-cell multiomic inference of enhancers and gene regulatory networks.",
+    "pubYear": "2023",
+    "journalTitle": "Nat Methods"
+  },
+  {
+    "pmid": "37386189",
+    "pmcid": "PMC10406609",
+    "doi": "10.1038/s41592-023-01909-9",
+    "title": "MultiVI: deep generative model for the integration of multimodal data.",
+    "pubYear": "2023",
+    "journalTitle": "Nat Methods"
+  },
+  {
+    "pmid": "36864200",
+    "pmcid": "PMC10130941",
+    "doi": "10.1038/s41592-023-01785-3",
+    "title": "Initial recommendations for performing, benchmarking and reporting single-cell proteomics experiments.",
+    "pubYear": "2023",
+    "journalTitle": "Nat Methods"
+  },
+  {
+    "pmid": "35440536",
+    "pmcid": "PMC9018908",
+    "doi": "10.1038/s41467-022-29356-8",
+    "title": "Normalizing and denoising protein expression data from droplet-based single cell profiling.",
+    "pubYear": "2022",
+    "journalTitle": "Nat Commun"
+  },
+  {
+    "pmid": "35027729",
+    "pmcid": "",
+    "doi": "10.1038/s41587-021-01139-4",
+    "title": "Cell2location maps fine-grained cell types in spatial transcriptomics.",
+    "pubYear": "2022",
+    "journalTitle": "Nat Biotechnol"
+  },
+  {
+    "pmid": "35680885",
+    "pmcid": "PMC9184522",
+    "doi": "10.1038/s41467-022-30755-0",
+    "title": "Comparison of methods and resources for cell-cell communication inference from single-cell RNA-Seq data.",
+    "pubYear": "2022",
+    "journalTitle": "Nat Commun"
+  },
+  {
+    "pmid": "34949812",
+    "pmcid": "PMC8748196",
+    "doi": "10.1038/s41592-021-01336-8",
+    "title": "Benchmarking atlas-level data integration in single-cell genomics.",
+    "pubYear": "2022",
+    "journalTitle": "Nat Methods"
+  },
+  {
+    "pmid": "34584091",
+    "pmcid": "PMC8479118",
+    "doi": "10.1038/s41467-021-25960-2",
+    "title": "Confronting false discoveries in single-cell differential expression.",
+    "pubYear": "2021",
+    "journalTitle": "Nat Commun"
+  },
+  {
+    "pmid": "34031612",
+    "pmcid": "",
+    "doi": "10.1038/s41596-021-00534-0",
+    "title": "Tutorial: guidelines for annotating single-cell transcriptomic maps using automated and manual methods.",
+    "pubYear": "2021",
+    "journalTitle": "Nat Protoc"
+  },
+  {
+    "pmid": "33531494",
+    "pmcid": "PMC7854630",
+    "doi": "10.1038/s41467-021-21038-1",
+    "title": "A practical solution to pseudoreplication bias in single-cell studies.",
+    "pubYear": "2021",
+    "journalTitle": "Nat Commun"
+  },
+  {
+    "pmid": "33522897",
+    "pmcid": "PMC7852188",
+    "doi": "10.1186/s12859-021-03957-4",
+    "title": "Selecting single cell clustering parameter values using subsampling-based robustness metrics.",
+    "pubYear": "2021",
+    "journalTitle": "BMC Bioinformatics"
+  },
+  {
+    "pmid": "28991892",
+    "pmcid": "PMC5937676",
+    "doi": "10.1038/nmeth.4463",
+    "title": "SCENIC: single-cell regulatory network inference and clustering.",
+    "pubYear": "2017",
+    "journalTitle": "Nat Methods"
+  },
+  {
+    "pmid": "40205439",
+    "pmcid": "PMC11983838",
+    "doi": "10.1186/s13059-025-03559-w",
+    "title": "Filtering cells with high mitochondrial content depletes viable metabolically altered malignant cell populations in cancer single-cell studies.",
+    "pubYear": "2025",
+    "journalTitle": "Genome Biol"
+  },
+  {
+    "pmid": "33597522",
+    "pmcid": "PMC7889871",
+    "doi": "10.1038/s41467-021-21246-9",
+    "title": "Inference and analysis of cell-cell communication using CellChat.",
+    "pubYear": "2021",
+    "journalTitle": "Nat Commun"
+  },
+  {
+    "pmid": "33589839",
+    "pmcid": "PMC7954949",
+    "doi": "10.1038/s41592-020-01050-x",
+    "title": "Joint probabilistic modeling of single-cell multi-omic data with totalVI.",
+    "pubYear": "2021",
+    "journalTitle": "Nat Methods"
+  },
+  {
+    "pmid": "35102346",
+    "pmcid": "PMC8828470",
+    "doi": "10.1038/s41592-021-01358-2",
+    "title": "Squidpy: a scalable framework for spatial omics analysis.",
+    "pubYear": "2022",
+    "journalTitle": "Nat Methods"
+  },
+  {
+    "pmid": "35105358",
+    "pmcid": "PMC8805324",
+    "doi": "10.1186/s13059-021-02577-8",
+    "title": "MUON: multimodal omics analysis framework.",
+    "pubYear": "2022",
+    "journalTitle": "Genome Biol"
+  },
+  {
+    "pmid": "34062119",
+    "pmcid": "PMC8238499",
+    "doi": "10.1016/j.cell.2021.04.048",
+    "title": "Integrated analysis of multimodal single-cell data.",
+    "pubYear": "2021",
+    "journalTitle": "Cell"
+  },
+  {
+    "pmid": "21044043",
+    "pmcid": "",
+    "doi": "10.2202/1544-6115.1585",
+    "title": "Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn.",
+    "pubYear": "2010",
+    "journalTitle": "Stat Appl Genet Mol Biol"
+  },
+  {
+    "pmid": "39289562",
+    "pmcid": "",
+    "doi": "10.1038/s41596-024-01045-4",
+    "title": "CellChat for systematic analysis of cell-cell communication from single-cell transcriptomics.",
+    "pubYear": "2025",
+    "journalTitle": "Nat Protoc"
+  }
+]
