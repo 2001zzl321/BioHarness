@@ -1,0 +1,21 @@
+{
+  "ReactomePathways.gmt": {
+    "source": "https://reactome.org/download/98/ReactomePathways.gmt.zip",
+    "release": 98,
+    "credit": "Reactome",
+    "license": "CC0",
+    "license_url": "https://reactome.org/license",
+    "sha256_zip": "6056fcd95dc8f09740c8bb64c2765bea1386ce91b9b19cd10bcd45d30451805c",
+    "sha256": "a9feaa3ae9bbb746422cba77a669813de627fb15b7d7478b67c8d57020ec26ae",
+    "records": 2874
+  },
+  "lrc2p.csv": {
+    "source": "https://github.com/asrhou/NATMI/blob/f35f677cb2e4c8a176a6c5501a9483c9e28661a1/lrdbs/lrc2p.csv",
+    "credit": "NATMI / connectomeDB2020, Hou et al., Nature Communications (2020)",
+    "publication": "https://doi.org/10.1038/s41467-020-18873-z",
+    "license": "MIT",
+    "license_file": "LICENSE-NATMI.txt",
+    "sha256": "38dca29a53d1f793d474534314177c2886c7c3d61d74e7f0d64eb192d0e1b401",
+    "records": 2293
+  }
+}
